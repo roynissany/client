@@ -585,7 +585,11 @@
   .doc-title { font-family:var(--display); font-size:19px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .doc-meta { font-size:12px; color:var(--muted); margin-top:2px; }
   .doc-coming { color:rgba(255,255,255,0.35); }
-  .doc-arrow { font-size:16px; color:var(--sky); opacity:0.55; flex-shrink:0; transition:opacity .25s, transform .3s var(--ease); }
+  /* The "opens elsewhere" arrow, drawn (a text arrow shows as a colour emoji on iPhones: Roy, 6 Dec 2026, no emojis anywhere) */
+  :root { --ico-out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5l7-7M6 4.5h5.5V10'/%3E%3C/svg%3E"); }
+  .ext::after { content:''; display:inline-block; width:0.9em; height:0.9em; margin-left:0.5em; vertical-align:-0.1em; background:currentColor; -webkit-mask:var(--ico-out) center / contain no-repeat; mask:var(--ico-out) center / contain no-repeat; transition:transform .3s var(--ease); }
+  .ext:hover::after { transform:translate(2px,-2px); }
+  .doc-arrow { width:16px; height:16px; background:var(--sky); -webkit-mask:var(--ico-out) center / contain no-repeat; mask:var(--ico-out) center / contain no-repeat; opacity:0.55; flex-shrink:0; transition:opacity .25s, transform .3s var(--ease); }
   .doc-card:hover .doc-arrow { opacity:1; transform:translate(3px,-3px); }
   /* ─── QUICK ACTIONS ─── */
   .quick { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px 32px; margin-top:34px; padding:22px 28px; background:rgba(18,32,54,0.5); border:1px solid var(--border); border-radius:4px; }
@@ -1390,7 +1394,7 @@
         <div class="doc-info">
           <div class="doc-title">Track Introduction</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://www.balatonparkcircuit.com/the-venue" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_venue')">
@@ -1400,7 +1404,7 @@
         <div class="doc-info">
           <div class="doc-title">The Venue</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://www.balatonparkcircuit.com/_files/ugd/7293e0_d91a7c22993e4589bb0112f7e098f98e.pdf" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_gtc')">
@@ -1410,7 +1414,7 @@
         <div class="doc-info">
           <div class="doc-title">General Terms &amp; Conditions</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://www.balatonparkcircuit.com/_files/ugd/7293e0_62faaa3c16194c6cb2fa559e8d8fba3c.pdf" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_rules')">
@@ -1420,7 +1424,7 @@
         <div class="doc-info">
           <div class="doc-title">Rules of Operation</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://drive.google.com/drive/folders/1OUMDzwpWBFn4vYnxEgVnQIliQAg1PtZg?usp=sharing" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_branding')">
@@ -1430,7 +1434,7 @@
         <div class="doc-info">
           <div class="doc-title">Branding, Maps &amp; Floorplans</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://sign.balatonpark.com" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_waiver')">
@@ -1440,7 +1444,7 @@
         <div class="doc-info">
           <div class="doc-title">Participant Waiver</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://www.dropbox.com/scl/fo/4wqvwexbmzlnhbg727b0j/AMpQBuZcTZMyV98ACLPiRto?rlkey=lpv28dlklkk8dgwspzzgas9ka&st=3s5r26pv&dl=0" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_drone')">
@@ -1450,7 +1454,7 @@
         <div class="doc-info">
           <div class="doc-title">BPC By Drone</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://lavender.hu/catering" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_catering')">
@@ -1460,7 +1464,7 @@
         <div class="doc-info">
           <div class="doc-title">Catering Reference</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://program.balatonpark.com" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_programs')">
@@ -1470,7 +1474,7 @@
         <div class="doc-info">
           <div class="doc-title">Additional Programs</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
       <a href="https://www.ecowitt.net/home/share?authorize=ET1XSC&device_id=QXB0SVlGM0cwSHpCYmZVRHJtOWNCdz09" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_weather')">
@@ -1480,7 +1484,7 @@
         <div class="doc-info">
           <div class="doc-title">Weather Station</div>
         </div>
-        <div class="doc-arrow">↗</div>
+        <div class="doc-arrow" aria-hidden="true"></div>
       </a>
 
     </div>
@@ -1537,7 +1541,7 @@
         <h2 data-edit>Balaton Park Hotel</h2>
         <p class="hotel-sub" data-edit>Stay IN the paddock. Luxury within a few steps from the action.</p>
         <p class="hotel-text" data-edit>140 luxurious rooms attached to the paddock. Teams, drivers and VIPs stay at a 1-min walk. Lavender Park Restaurant serves high-end meals around the clock including room-service and even box-garage service.</p>
-        <a href="https://hotel.balatonpark.com" target="_blank" rel="noopener" class="hotel-btn" onclick="trackEvent('hotel_click')">Show Me More ↗</a>
+        <a href="https://hotel.balatonpark.com" target="_blank" rel="noopener" class="hotel-btn ext" onclick="trackEvent('hotel_click')">Show Me More</a>
       </div>
     </div>
 
@@ -1781,8 +1785,22 @@
   const SESSION_TTL = 3 * 24 * 60 * 60 * 1000; // 3 days
 
   // Pre-fetch client IP in the background for brute-force tracking
-  let cachedIp = '';
-  fetch('https://ipapi.co/json/').then(r => r.json()).then(d => { cachedIp = d.ip || ''; }).catch(() => {});
+  let cachedIp = '', cachedGeo = {};
+  fetch('https://ipapi.co/json/').then(r => r.json()).then(d => { cachedIp = d.ip || ''; cachedGeo = d || {}; }).catch(() => {});
+  // What the browser can tell about the visitor, sent with every code check so that a failed one can be reported (Roy, 6 Dec 2026)
+  function who(via) {
+    const g = cachedGeo, s = window.screen || {}, q = new URLSearchParams();
+    let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    q.set('via', via);
+    q.set('ua', navigator.userAgent || '');
+    q.set('lang', (navigator.languages || [navigator.language]).slice(0, 3).join(', '));
+    q.set('pageLang', document.documentElement.lang || '');
+    q.set('screen', (s.width || 0) + 'x' + (s.height || 0) + ' @' + (window.devicePixelRatio || 1) + 'x, window ' + innerWidth + 'x' + innerHeight);
+    q.set('tz', tz);
+    q.set('ref', document.referrer || '');
+    q.set('city', g.city || ''); q.set('region', g.region || ''); q.set('country', g.country_name || ''); q.set('org', g.org || '');
+    return q.toString();
+  }
 
   function showErr(msg) {
     const el = document.getElementById('pwErr');
@@ -1812,7 +1830,7 @@
     btn.disabled = true;
     showErr(null);
     try {
-      const r = await fetch(`${SCRIPT_URL}?action=validate&code=${encodeURIComponent(v)}&ip=${encodeURIComponent(cachedIp)}&_=${Date.now()}`).then(r => r.json());
+      const r = await fetch(`${SCRIPT_URL}?action=validate&code=${encodeURIComponent(v)}&ip=${encodeURIComponent(cachedIp)}&${who(new URLSearchParams(location.search).get('code') === v ? 'link' : 'typed')}&_=${Date.now()}`).then(r => r.json());
       if (r.blocked) {
         showErr('Too many failed attempts. Please try again later.');
       } else if (r.ok) {
@@ -1867,7 +1885,7 @@
       // Instant login using stored role
       applyLogin(saved.code, saved.role, false);
       // Background re-validate — signs out silently if code was deactivated
-      fetch(`${SCRIPT_URL}?action=validate&code=${encodeURIComponent(saved.code)}&ip=${encodeURIComponent(cachedIp)}&_=${Date.now()}`)
+      fetch(`${SCRIPT_URL}?action=validate&code=${encodeURIComponent(saved.code)}&ip=${encodeURIComponent(cachedIp)}&${who('saved')}&_=${Date.now()}`)
         .then(r => r.json()).then(r => { if (!r.ok) return signOut(); if (r.by !== saved.role.by) { saved.role.by = r.by; localStorage.setItem(SESSION_KEY, JSON.stringify(saved)); window.dispatchEvent(new CustomEvent('bpc-issuer', { detail: r.by })); } }).catch(() => {});
     } catch(e) {}
   })();
@@ -1911,7 +1929,7 @@
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
     navigator.clipboard.writeText(html).then(() => {
       const btn = document.querySelector('.copy-btn');
-      btn.textContent = 'Copied ✓';
+      btn.textContent = 'Copied';
       setTimeout(() => btn.textContent = 'Copy full HTML to save', 2500);
     }).catch(() => alert('Copy failed — use view-source instead.'));
   }
@@ -2068,7 +2086,7 @@
       <h3 id="filesTitle">Branding, Maps &amp; Floorplans</h3>
     </div>
     <div class="files-bar-right">
-      <a class="files-drive" href="https://drive.google.com/drive/folders/1OUMDzwpWBFn4vYnxEgVnQIliQAg1PtZg?usp=sharing" target="_blank" rel="noopener">Open in Google Drive &#8599;</a>
+      <a class="files-drive ext" href="https://drive.google.com/drive/folders/1OUMDzwpWBFn4vYnxEgVnQIliQAg1PtZg?usp=sharing" target="_blank" rel="noopener">Open in Google Drive</a>
       <button class="files-close" type="button" id="filesClose" aria-label="Close">&times;</button>
     </div>
   </div>
@@ -2102,8 +2120,8 @@
   // Each folder: the card that opens it, its saved list, and the words on the two links out.
   // "live" is the address of a live reader (tools/drive-reader.gs), if one is ever set up; empty = the saved list only.
   var SOURCES = [
-    { card: 'a.doc-card[href*="1OUMDzwpWBFn4vYnxEgVnQIliQAg1PtZg"]', list: 'files.json', live: '', title: 'Branding, Maps & Floorplans', out: 'Open in Google Drive \u2197', get: 'Download' },
-    { card: 'a.doc-card[href*="4wqvwexbmzlnhbg727b0j"]', list: 'drone.json', live: '', title: 'BPC By Drone', out: 'Open in Dropbox \u2197', get: 'Original in Dropbox \u2197' }
+    { card: 'a.doc-card[href*="1OUMDzwpWBFn4vYnxEgVnQIliQAg1PtZg"]', list: 'files.json', live: '', title: 'Branding, Maps & Floorplans', out: 'Open in Google Drive', get: 'Download', getExt: false },
+    { card: 'a.doc-card[href*="4wqvwexbmzlnhbg727b0j"]', list: 'drone.json', live: '', title: 'BPC By Drone', out: 'Open in Dropbox', get: 'Original in Dropbox', getExt: true }
   ];
   // Never shown, whatever a folder holds.
   var HIDDEN = /vip[\s_-]*room|3rd[\s_-]*floor|third[\s_-]*floor/i;
@@ -2184,7 +2202,7 @@
     nameEl.textContent = nice(it.name);
     countEl.textContent = (at + 1) + ' / ' + pics.length;
     getEl.href = original(it);
-    getEl.textContent = src.get;
+    getEl.textContent = src.get; getEl.classList.toggle('ext', !!src.getExt);
     view.classList.add('open');
   }
   function back() { view.classList.remove('open'); big.removeAttribute('src'); }
@@ -2201,7 +2219,7 @@
     note.textContent = 'Loading the files ...';
     load().then(function (d) { if (src !== which) return; data = d; draw(); }).catch(function () {
       grid.innerHTML = '';
-      note.innerHTML = 'The list could not be loaded. <a href="' + esc(which.el.href) + '" target="_blank" rel="noopener">' + esc(which.out) + '</a>';
+      note.innerHTML = 'The list could not be loaded. <a class="ext" href="' + esc(which.el.href) + '" target="_blank" rel="noopener">' + esc(which.out) + '</a>';
     });
   }
   function close() { back(); win.classList.remove('open'); document.documentElement.style.overflow = ''; if (src) src.el.focus(); }
@@ -2234,5 +2252,5 @@
   });
 })();
 </script><!-- /new -->
-<!-- new:lang-scripts --><script src="hu.js?v=20261206c"></script>
+<!-- new:lang-scripts --><script src="hu.js?v=20261206d"></script>
 <script src="lang.js?v=20261204"></script><!-- /new -->

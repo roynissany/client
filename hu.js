@@ -129,7 +129,7 @@ window.BPC_HU = {
 // hotel
 "Stay IN the paddock. Luxury within a few steps from the action.": "Szálljon meg közvetlenül a paddockban. Luxus néhány lépésre a pálya történéseitől.",
 "140 luxurious rooms attached to the paddock. Teams, drivers and VIPs stay at a 1-min walk. Lavender Park Restaurant serves high-end meals around the clock including room-service and even box-garage service.": "140 luxusszoba közvetlenül a paddock mellett, egy perc sétára a csapatok, versenyzők és VIP-vendégek számára. A Lavender Park Étterem éjjel-nappal színvonalas étkezést kínál, szobaszervizzel és a boxokba történő kiszállítással is.",
-"Show Me More ↗": "További részletek ↗",
+"Show Me More": "További részletek",
 "Track-View Suite": "Pályára néző lakosztály",
 "The Grand Lobby": "Az impozáns lobbi",
 "Lobby & Common Areas": "Lobbi és közösségi terek",
@@ -172,10 +172,10 @@ window.BPC_HU = {
 
 // the files window
 "Documents": "Dokumentumok",
-"Open in Google Drive ↗": "Megnyitás a Google Drive-ban ↗",
+"Open in Google Drive": "Megnyitás a Google Drive-ban",
 "Download": "Letöltés",
-"Open in Dropbox ↗": "Megnyitás a Dropboxban ↗",
-"Original in Dropbox ↗": "Eredeti a Dropboxban ↗",
+"Open in Dropbox": "Megnyitás a Dropboxban",
+"Original in Dropbox": "Eredeti a Dropboxban",
 "Photos": "Fotók",
 "Videos": "Videók",
 "Loading the files ...": "Fájlok betöltése ...",
