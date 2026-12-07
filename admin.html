@@ -232,7 +232,7 @@
         <div class="form-row">
           <div class="form-group">
             <label>Code</label>
-            <input id="newCode" class="form-input" type="text" placeholder="e.g. FERRARI24">
+            <input id="newCode" class="form-input" type="text" placeholder="Empty: made from the label">
           </div>
           <div class="form-group">
             <label>Label (who is this for?)</label>
@@ -763,11 +763,29 @@
     document.getElementById('editToggle').classList.toggle('on', editPerm);
   }
 
+  // An empty code is made from the label the way the codes are written by hand: the client's name, "!", the
+  // season's year and a short tail ("Volvo Trucks" -> "VolvoTrucks!27BP1"), never one that exists already.
+  function makeCode(label) {
+    const words = label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]+/g, ' ')
+      .split(/\s+/).filter(Boolean).slice(0, 2)
+      .map(w => (w.length <= 6 && w === w.toUpperCase() ? w : w[0].toUpperCase() + w.slice(1).toLowerCase()));
+    const base = (words.join('') || 'Guest').slice(0, 16);
+    const now = new Date();
+    const season = String(now.getMonth() >= 9 ? now.getFullYear() + 1 : now.getFullYear()).slice(2);
+    const taken = new Set(allCodesCache.map(c => String(c.code).toLowerCase()));
+    for (let i = 1; i < 100; i++) {
+      const code = base + '!' + season + 'BP' + i;
+      if (!taken.has(code.toLowerCase())) return code;
+    }
+    return base + '!' + season + 'BP' + (Date.now() % 1000);
+  }
+
   function submitCode() {
-    const code  = document.getElementById('newCode').value.trim();
+    let code    = document.getElementById('newCode').value.trim();
     const label = document.getElementById('newLabel').value.trim();
     const errEl = document.getElementById('addErr');
-    if (!code) { errEl.textContent = 'Code cannot be empty.'; errEl.style.display = 'block'; return; }
+    if (!code && !label) { errEl.textContent = 'Write the client\'s name, or a code.'; errEl.style.display = 'block'; return; }
+    if (!code) code = makeCode(label);
     errEl.style.display = 'none';
     jsonp(
       { action: 'addCode', key: adminKey, user: adminUsername, code, label, edit: editPerm, createdBy: adminUsername },
