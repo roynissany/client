@@ -755,8 +755,8 @@
   .contact-eyebrow { font-family:var(--display); font-size:11.5px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; color:var(--sky); }
   .contact-name { font-family:var(--display); font-size:24px; font-weight:800; text-transform:uppercase; line-height:1; margin:5px 0 3px; }
   .contact-role { font-size:13px; color:var(--muted); }
-  .contact-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; }
-  .contact-phone { font-size:14px; font-weight:500; color:var(--ink); text-decoration:none; margin-right:6px; white-space:nowrap; transition:color .2s; }
+  .contact-links { display:flex; align-items:center; flex-wrap:nowrap; gap:8px; margin-top:10px; }
+  .contact-phone { font-family:var(--display); font-size:20px; font-weight:500; letter-spacing:0.03em; line-height:1; color:var(--ink); text-decoration:none; margin-right:6px; white-space:nowrap; transition:color .2s; }
   .contact-phone:hover { color:var(--sky); }
   .contact-ico {
     width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.22); color:var(--sky);
@@ -806,6 +806,13 @@
     .sc-ride { top:54px; right:18px; width:92px; }
     .contacts { gap:22px; }
     .contact img { width:64px; height:64px; }
+    /* phone, WhatsApp, email and LinkedIn on one line under the photo (Roy, 8 Dec) */
+    .contact { display:grid; grid-template-columns:64px minmax(0, 1fr); grid-template-rows:auto auto auto auto; gap:0 16px; align-items:center; align-content:start; flex:1 1 100%; }
+    .contact > div { display:contents; }
+    .contact img { grid-row:1 / span 3; align-self:center; }
+    .contact-eyebrow, .contact-name, .contact-role { grid-column:2; }
+    .contact-links { grid-column:1 / -1; gap:8px; margin-top:16px; }
+    .contact-phone { font-size:20px; margin-right:6px; }
     .quick-item { margin-top:6px; }
   }
   @media (prefers-reduced-motion: reduce) {
