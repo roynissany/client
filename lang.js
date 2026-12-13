@@ -203,6 +203,15 @@
     if (b) set(lang === 'hu' ? 'en' : 'hu');
   });
 
+  // The programme page (program.balatonpark.com) has the same two languages since 13 Dec 2026: its card opens it in
+  // the language the Hub is shown in. The card's own link and click record stay as they are (Roy, 13 Dec).
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href="https://program.balatonpark.com"]') : null;
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    window.open('https://program.balatonpark.com/?lang=' + lang, '_blank', 'noopener');
+  });
+
   lang = initial();
   apply();
 
