@@ -216,14 +216,20 @@
   .field-input:focus { outline:none; border-color:var(--sky); background:rgba(255,255,255,0.09); box-shadow:0 0 0 3px rgba(66,122,183,0.3); }
   .btn-primary { grid-column:2; grid-row:2; padding:16px 30px; }
   .btn-primary:disabled { opacity:0.8; cursor:progress; transform:none; }
-  /* five start lights: they come on one by one while the code is checked, and go out when it is done */
+  /* five start lights: they come on one by one while the code is checked, and go out when it is done.
+     Half a second apart (Roy, 13 Dec: the five were all on after a second and the check went on without them):
+     the fifth is lit at about 2.3 s, which is how long the code check usually takes, so lights out is the Hub opening. */
   .lights { grid-column:2; grid-row:1; justify-self:end; display:flex; gap:6px; padding-right:8px; }
   .lights b { width:8px; height:8px; border-radius:50%; background:rgba(226,87,76,0.22); }
-  .btn-primary:disabled ~ .lights b { animation:lamp .28s ease forwards; }
-  .lights b:nth-child(2) { animation-delay:.2s; }
-  .lights b:nth-child(3) { animation-delay:.4s; }
-  .lights b:nth-child(4) { animation-delay:.6s; }
-  .lights b:nth-child(5) { animation-delay:.8s; }
+  .btn-primary:disabled ~ .lights b { animation:lamp .32s ease forwards; }
+  /* the delays are written on the same selector as the animation: on a weaker one the shorthand above resets them
+     to 0 and all five come on together, which is what the page did until 13 Dec */
+  .btn-primary:disabled ~ .lights b:nth-child(2) { animation-delay:.5s; }
+  .btn-primary:disabled ~ .lights b:nth-child(3) { animation-delay:1s; }
+  .btn-primary:disabled ~ .lights b:nth-child(4) { animation-delay:1.5s; }
+  .btn-primary:disabled ~ .lights b:nth-child(5) { animation-delay:2s; }
+  /* lights out: a moment before the Hub opens (set by the lights script once the code is accepted and all five are lit) */
+  .gate-form.lights-out .lights b { animation:none !important; background:rgba(226,87,76,0.22); box-shadow:none; }
   @keyframes lamp { to { background:var(--brake); box-shadow:0 0 9px rgba(226,87,76,0.9); } }
   .gate-err { grid-column:1 / -1; grid-row:3; display:none; margin-top:2px; padding-left:4px; font-size:13.5px; color:#f59087; }
   .gate-err a { color:var(--sky) !important; }
@@ -1298,6 +1304,47 @@
 
   <div class="content">
 
+    <!-- SECTION TILES: first in the Hub, above the prices (Roy, 13 Dec) -->
+    <div class="section-header reveal">
+      <h2 data-edit>SEE WHAT WE CAN DO.</h2>
+    </div>
+    <nav class="tiles reveal">
+      <a class="tile" href="https://mice.balatonpark.com" target="_blank" rel="noopener">
+        <div class="num">01</div>
+        <h2>MICE</h2>
+        <p>Conferences, incentives, team days and gala dinners.</p>
+        <div class="go">Enter <span>&rarr;</span></div>
+      </a>
+
+      <a class="tile" href="https://brands.balatonpark.com" target="_blank" rel="noopener">
+        <div class="num">02</div>
+        <h2>Car <br>Brands</h2>
+        <p>Launches, driving programmes, expos and test days.</p>
+        <div class="go">Enter <span>&rarr;</span></div>
+      </a>
+
+      <a class="tile" href="https://intro.balatonpark.com" target="_blank" rel="noopener">
+        <div class="num">03</div>
+        <h2>Racing <br>Series</h2>
+        <p>The circuit, the facilities and the race weekend spec.</p>
+        <div class="go">Enter <span>&rarr;</span></div>
+      </a>
+
+      <!-- new:trackdays-tile --><button class="tile" type="button" id="trackdayTile" aria-haspopup="dialog">
+        <div class="num">04</div>
+        <h2>Track <br>Days</h2>
+        <p>Circuit, hotel, dining and VIP service, all in one place.</p>
+        <div class="go">Open <span>&rarr;</span></div>
+      </button><!-- /new -->
+
+      <button class="tile" type="button" id="privateTile" aria-haspopup="dialog">
+        <div class="num">05</div>
+        <h2>Private</h2>
+        <p>Your event of any kind, small or large.</p>
+        <div class="go">Open <span>&rarr;</span></div>
+      </button>
+    </nav>
+
     <!-- TRACK ACCESS -->
     <div class="section-header reveal">
       <h2 data-edit>Track Access · Daily Rates</h2>
@@ -1378,47 +1425,6 @@
 
     <!-- GRANDSTAND IMAGE: taken out on Roy's word, 6 Dec (the drive behind the Hub shows the gantry and the grandstand) -->
 
-    <!-- SECTION TILES -->
-    <div class="section-header reveal">
-      <h2 data-edit>SEE WHAT WE CAN DO.</h2>
-    </div>
-    <nav class="tiles reveal">
-      <a class="tile" href="https://mice.balatonpark.com" target="_blank" rel="noopener">
-        <div class="num">01</div>
-        <h2>MICE</h2>
-        <p>Conferences, incentives, team days and gala dinners.</p>
-        <div class="go">Enter <span>&rarr;</span></div>
-      </a>
-
-      <a class="tile" href="https://brands.balatonpark.com" target="_blank" rel="noopener">
-        <div class="num">02</div>
-        <h2>Car <br>Brands</h2>
-        <p>Launches, driving programmes, expos and test days.</p>
-        <div class="go">Enter <span>&rarr;</span></div>
-      </a>
-
-      <a class="tile" href="https://intro.balatonpark.com" target="_blank" rel="noopener">
-        <div class="num">03</div>
-        <h2>Racing <br>Series</h2>
-        <p>The circuit, the facilities and the race weekend spec.</p>
-        <div class="go">Enter <span>&rarr;</span></div>
-      </a>
-
-      <!-- new:trackdays-tile --><button class="tile" type="button" id="trackdayTile" aria-haspopup="dialog">
-        <div class="num">04</div>
-        <h2>Track <br>Days</h2>
-        <p>Circuit, hotel, dining and VIP service, all in one place.</p>
-        <div class="go">Open <span>&rarr;</span></div>
-      </button><!-- /new -->
-
-      <button class="tile" type="button" id="privateTile" aria-haspopup="dialog">
-        <div class="num">05</div>
-        <h2>Private</h2>
-        <p>Your event of any kind, small or large.</p>
-        <div class="go">Open <span>&rarr;</span></div>
-      </button>
-    </nav>
-
     <!-- TRACK LAYOUTS -->
     <!-- new:layouts-open --><div class="layout-box reveal" id="layoutStage"><div class="layout-side"><!-- /new -->
     <div class="section-header reveal">
@@ -1472,10 +1478,10 @@
       <table class="items-table">
         <thead><tr><th>Item</th><th>Unit</th><th>Rate</th></tr></thead>
         <tbody>
-          <tr data-q-name="Pit Box (additional)" tabindex="0" title="Add to your quote request"><td>Pit Box (additional)</td><td>per unit / day</td><td class="price">€<span data-edit>150</span></td></tr>
+          <tr data-q-name="Additional Pit Boxes" tabindex="0" title="Add to your quote request"><td>Additional Pit Boxes</td><td>per unit / day</td><td class="price">€<span data-edit>150</span></td></tr>
           <tr data-q-name="Crane Car" tabindex="0" title="Add to your quote request"><td>Crane Car<span class="row-note">Recommended</span></td><td>per unit / day</td><td class="price">€<span data-edit>592</span></td></tr>
-          <tr data-q-name="Timekeeping (Basic)" data-q="secondary:Timekeeping" tabindex="0" title="Add to your quote request"><td>Timekeeping<span class="row-note">Basic</span></td><td>per day</td><td class="price">€<span data-edit>895</span></td></tr>
-          <tr data-q-name="Timekeeping (Advanced)" data-q="secondary:Timekeeping" tabindex="0" title="Add to your quote request"><td>Timekeeping<span class="row-note">Advanced</span></td><td>per day</td><td class="price">€<span data-edit>1,480</span></td></tr>
+          <tr data-q-name="Timekeeping (Practice &amp; Track Days)" data-q="secondary:Timekeeping" tabindex="0" title="Add to your quote request"><td>Timekeeping<span class="row-note">Practice &amp; Track Days</span></td><td>per day</td><td class="price">€<span data-edit>895</span></td></tr>
+          <tr data-q-name="Timekeeping (Club Races)" data-q="secondary:Timekeeping" tabindex="0" title="Add to your quote request"><td>Timekeeping<span class="row-note">Club Races</span></td><td>per day</td><td class="price">€<span data-edit>1,480</span></td></tr>
           <tr data-q-name="Ambulance (additional)" tabindex="0" title="Add to your quote request"><td>Ambulance</td><td>per unit / day</td><td class="price">€<span data-edit>690</span></td></tr>
           <tr data-q-name="Marshal (additional)" tabindex="0" title="Add to your quote request"><td>Marshal<span class="row-note">Additional</span></td><td>per pax / day</td><td class="price">€<span data-edit>232</span></td></tr>
           <tr data-q-name="Office" data-q="secondary:Offices" tabindex="0" title="Add to your quote request"><td>Office<span class="row-note">6 available</span></td><td>per unit / day</td><td class="price">€<span data-edit>160</span></td></tr>
@@ -1522,15 +1528,7 @@
     </div>
     <div class="docs-grid reveal">
 
-      <a href="https://intro.balatonpark.com" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_intro')">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-        </div>
-        <div class="doc-info">
-          <div class="doc-title">Track Introduction</div>
-        </div>
-        <div class="doc-arrow" aria-hidden="true"></div>
-      </a>
+      <!-- the Track Introduction card stood here: taken out, the Racing Series tile opens the same page (Roy, 13 Dec) -->
 
       <a href="https://www.balatonparkcircuit.com/the-venue" target="_blank" rel="noopener" class="doc-card" onclick="trackEvent('info_venue')">
         <div class="doc-icon">
@@ -2095,6 +2093,7 @@
       } else if (r.ok) {
         const role = { edit: r.edit, label: r.label, by: r.by };
         localStorage.setItem(SESSION_KEY, JSON.stringify({ code: v, role, ts: Date.now() }));
+        if (window.bpcLightsOut) await window.bpcLightsOut();
         applyLogin(v, role, true);
       } else {
         showErr(null); // default "code not recognised" message
@@ -2345,6 +2344,27 @@
     draw(); list();
   });
   draw(); list();
+})();
+</script><!-- /new -->
+<!-- new:lights-script --><script>
+// The sign-in's five start lights, timed like a race start (Roy, 13 Dec): they come on one by one while the code is
+// checked (the stylesheet does that, half a second apart). When the code is accepted the sign-in waits here until all
+// five are lit, the lights go out, and a fraction of a second later the Hub opens. A refused code is not held back.
+(function () {
+  var btn = document.getElementById('accessBtn'), form = btn && btn.parentNode, began = 0;
+  var ALL_LIT = 2350, BEAT = 380;   // ms: the fifth light is fully on; lights out to the Hub opening
+  if (!btn || !form || !window.MutationObserver) return;
+  new MutationObserver(function () {
+    form.classList.remove('lights-out');
+    if (btn.disabled) began = performance.now();
+  }).observe(btn, { attributes: true, attributeFilter: ['disabled'] });
+  window.bpcLightsOut = function () {
+    if (!began || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    var left = Math.max(0, Math.min(ALL_LIT, ALL_LIT - (performance.now() - began)));
+    return new Promise(function (open) {
+      setTimeout(function () { form.classList.add('lights-out'); setTimeout(open, BEAT); }, left);
+    });
+  };
 })();
 </script><!-- /new -->
 <!-- new:quote-script --><script>
@@ -2722,5 +2742,5 @@
   });
 })();
 </script><!-- /new -->
-<!-- new:lang-scripts --><script src="hu.js?v=20261213"></script>
+<!-- new:lang-scripts --><script src="hu.js?v=20261213c"></script>
 <script src="lang.js?v=20261204"></script><!-- /new -->
