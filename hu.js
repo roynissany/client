@@ -109,7 +109,7 @@ window.BPC_HU = {
 // the bar at the bottom, documents, contact
 "Check Availability": "Szabad időpontok",
 "Submit a quote request with your desired dates and our team will get back to you shortly.": "Kérjen ajánlatot a tervezett időpontokkal, és kollégáink hamarosan jelentkeznek.",
-"Request Quote": "Ajánlatkérés",
+"Get a Quote": "Ajánlatkérés",
 "Useful Information": "Hasznos információk",
 "Documents, references and live tools for your event.": "Dokumentumok, referenciák és online eszközök a rendezvényéhez.",
 "The Venue": "A helyszín",
@@ -167,7 +167,6 @@ window.BPC_HU = {
 "Click a rate, a package or an item to add it to your quote request.": "Kattintson egy díjra, csomagra vagy tételre, és felvesszük az ajánlatkérésébe.",
 "Click an item to add it to your quote request.": "Kattintson egy tételre, és felvesszük az ajánlatkérésébe.",
 "Add to your quote request": "Felvétel az ajánlatkérésbe",
-"Request a Quote": "Ajánlatkérés",
 "Tell us about your event and what you need. What you marked in the price list above is already ticked.": "Írja meg, milyen rendezvényt tervez, és mire van szüksége. Amit fent az árlistában megjelölt, azt már bejelöltük.",
 "Who is asking": "Az ajánlatkérő",
 "Contact person": "Kapcsolattartó",
