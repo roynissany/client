@@ -943,6 +943,131 @@
     .layout-draw { max-width:270px; margin:4px auto 0; }
   }
   @media (prefers-reduced-motion: reduce) { .layout-draw img, .layout-name { transition:none; } }
+
+  /* ─── QUOTE REQUEST: the main site's form at the foot of the Hub, and the price-list items that mark it (11 Dec) ─── */
+  #quote { scroll-margin-top:calc(var(--bar-h) + 12px); }
+  .quote-box { position:relative; padding:0 clamp(18px, 2.2vw, 30px); background:rgba(18,32,54,0.5); border:1px solid var(--border); border-radius:4px; }
+  .q-trap { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  .q-part { display:grid; grid-template-columns:minmax(0, 210px) minmax(0, 1fr); gap:18px clamp(22px, 4vw, 56px); padding:clamp(22px, 2.6vw, 32px) 0; }
+  .q-part + .q-part { border-top:1px solid var(--border); }
+  .q-no { display:block; margin-bottom:8px; font-family:var(--display); font-size:12px; font-weight:700; letter-spacing:0.3em; color:var(--sky); }
+  .q-part-head h3 { margin:0; font-family:var(--display); font-weight:800; font-size:clamp(22px, 2.2vw, 30px); line-height:1; text-transform:uppercase; }
+  .q-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px 14px; }
+  .q-grid .span { grid-column:1 / -1; }
+  .q-field { display:grid; gap:8px; align-content:start; min-width:0; }
+  .q-label { display:block; font-family:var(--display); font-size:13px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--sky); }
+  .q-label em { margin-left:0.7em; font-style:normal; font-weight:600; letter-spacing:0.14em; color:rgba(245,247,251,0.42); }
+  .q-input {
+    width:100%; min-width:0; padding:14px 20px; font-family:var(--body); font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2); border-radius:999px;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .q-input::placeholder { color:rgba(245,247,251,0.38); }
+  .q-input:focus { outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(66,122,183,0.3); background:rgba(255,255,255,0.09); }
+  .q-input[aria-invalid] { border-color:#f0a08f; }
+  textarea.q-input { display:block; border-radius:16px; min-height:112px; resize:vertical; line-height:1.5; }
+  .q-set { min-width:0; margin:0 0 20px; padding:0; border:0; }
+  .q-set legend { padding:0; margin-bottom:10px; }
+  .q-ticks { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .q-tick { position:relative; cursor:pointer; }
+  .q-tick input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+  .q-tick span {
+    display:inline-flex; align-items:center; gap:10px; padding:9px 16px 9px 13px; border:1px solid var(--border); border-radius:999px;
+    background:rgba(255,255,255,0.04); color:var(--muted); font-size:14px; font-weight:500;
+    transition:color .25s, border-color .25s, background .25s, box-shadow .25s;
+  }
+  .q-tick span::before { content:''; flex:none; width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.16); transition:background .25s, box-shadow .25s; }
+  .q-tick:hover span { color:var(--ink); border-color:rgba(168,206,240,0.45); }
+  .q-tick input:checked + span { color:#fff; border-color:var(--sky); background:rgba(66,122,183,0.3); box-shadow:0 0 18px var(--blue-glow); }
+  .q-tick input:checked + span::before { background:var(--sky); box-shadow:0 0 8px var(--sky); }
+  .q-tick input:focus-visible + span { outline:2px solid var(--sky); outline-offset:2px; }
+  .q-other { flex:0 1 220px; width:220px; padding:9px 16px; font-size:14px; }
+  .q-line { margin-top:-4px; }
+  .q-step { display:inline-flex; align-items:center; justify-self:start; border:1px solid rgba(255,255,255,0.2); border-radius:999px; background:rgba(255,255,255,0.06); }
+  .q-step input { width:56px; padding:0; border:0; background:none; color:var(--ink); font-family:var(--display); font-weight:800; font-size:24px; line-height:1; text-align:center; outline:none; cursor:default; }
+  .q-step-btn { position:relative; width:47px; height:47px; padding:0; border:0; border-radius:50%; background:none; color:var(--sky); cursor:pointer; transition:color .2s, background .2s; }
+  .q-step-btn::before, .q-step-btn.plus::after { content:''; position:absolute; top:50%; left:50%; width:14px; height:2px; margin:-1px 0 0 -7px; border-radius:1px; background:currentColor; }
+  .q-step-btn.plus::after { transform:rotate(90deg); }
+  .q-step-btn:hover:not(:disabled), .q-step-btn:focus-visible { color:#fff; background:rgba(66,122,183,0.35); outline:none; }
+  .q-step-btn:disabled { color:rgba(245,247,251,0.2); cursor:default; }
+  .q-marked { margin:0 0 22px; padding:14px 16px 16px; border:1px solid rgba(168,206,240,0.28); border-radius:4px; background:rgba(66,122,183,0.1); }
+  .q-marked[hidden] { display:none; }
+  .q-marked .q-label { margin-bottom:10px; }
+  .q-marked-list { display:flex; flex-wrap:wrap; gap:8px; }
+  .q-notes { margin:2px 0 0; }
+  .q-small { font-size:13px; line-height:1.5; color:var(--muted); margin:14px 0 18px; }
+  .q-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; }
+  .q-send:disabled { opacity:0.45; cursor:default; transform:none; }
+  .q-msg { margin:0; min-height:1.5em; font-size:14px; color:var(--sky); }
+  .q-msg[data-state="error"] { color:#f0a08f; }
+  /* the fixed bar's button leads to the form, so from the form on the bar steps out of the way (Roy, 13 Dec) */
+  .cta-bar { transition:transform .45s var(--ease), opacity .3s, visibility 0s; }
+  .cta-bar.q-away { transform:translateY(110%); opacity:0; visibility:hidden; pointer-events:none; transition:transform .45s var(--ease), opacity .3s, visibility 0s .45s; }
+  @media (prefers-reduced-motion: reduce) { .cta-bar, .cta-bar.q-away { transition:none; } }
+  /* once a request has gone the form folds away and this stands in its place (Roy, 13 Dec) */
+  .quote-box.q-closing { overflow:hidden; transition:height .65s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+  .quote-box[hidden], .q-thanks[hidden] { display:none; }
+  .q-thanks { position:relative; padding:clamp(40px, 6vw, 68px) clamp(20px, 5vw, 60px) clamp(34px, 5vw, 56px); text-align:center; outline:none;
+    background:linear-gradient(180deg, rgba(36,66,104,0.93), rgba(14,26,44,0.93) 62%); border:1px solid rgba(168,206,240,0.3); border-radius:4px;
+    animation:q-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .q-thanks::before { content:''; position:absolute; top:-1px; left:50%; width:96px; height:3px; margin-left:-48px; background:var(--blue); box-shadow:0 0 18px var(--blue-glow); }
+  .q-thanks-mark { width:78px; height:78px; margin:0 auto 22px; border-radius:50%; background:rgba(66,122,183,0.28); box-shadow:0 0 38px var(--blue-glow); }
+  .q-thanks-mark svg { display:block; width:100%; height:100%; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .q-thanks-mark circle { stroke:rgba(168,206,240,0.7); stroke-width:1.5; }
+  .q-thanks-mark path { stroke:#fff; stroke-width:3.5; stroke-dasharray:40; animation:q-tick .7s .3s ease-out both; }
+  .q-thanks-eyebrow { margin:0; font-family:'Barlow Condensed', sans-serif; font-size:13px; font-weight:700; letter-spacing:0.26em; text-transform:uppercase; color:var(--sky); }
+  .q-thanks h3 { margin:12px 0 14px; font-family:'Barlow Condensed', sans-serif; font-size:clamp(30px, 4.2vw, 52px); font-weight:800; line-height:0.98; text-transform:uppercase; color:var(--ink); }
+  .q-thanks-line { max-width:34em; margin:0 auto 26px; font-size:16px; line-height:1.6; color:rgba(245,247,251,0.74); }
+  .q-thanks-line strong { font-weight:600; color:var(--ink); overflow-wrap:anywhere; }
+  .q-thanks-preview { margin:18px 0 0; font-size:13px; color:var(--sky); }
+  @keyframes q-rise { from { opacity:0; transform:translateY(16px); } }
+  @keyframes q-tick { from { stroke-dashoffset:40; } }
+  @media (prefers-reduced-motion: reduce) { .q-thanks, .q-thanks-mark path { animation:none; } }
+  /* what can be marked in the price list: a ring with a plus, lit once it is in the quote request */
+  [data-q-name] { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  body.editing [data-q-name] { cursor:auto; }
+  .rate-card[data-q-name], .safety-card[data-q-name] { position:relative; transition:border-color .25s, background .25s, box-shadow .25s; }
+  .rate-card[data-q-name]::after, .safety-card[data-q-name]::after {
+    content:''; position:absolute; right:18px; bottom:18px; width:30px; height:30px; border-radius:50%; box-sizing:border-box;
+    border:1px solid rgba(168,206,240,0.5);
+    background:linear-gradient(var(--sky), var(--sky)) center / 12px 2px no-repeat, linear-gradient(var(--sky), var(--sky)) center / 2px 12px no-repeat;
+    transition:border-color .25s, background-color .25s, box-shadow .25s;
+  }
+  .rate-card.q-on, .safety-card.q-on { border-color:var(--sky); background:rgba(28,52,86,0.82); box-shadow:0 0 28px var(--blue-glow); }
+  .rate-card.q-on::after, .safety-card.q-on::after {
+    border-color:var(--sky); box-shadow:0 0 14px var(--sky);
+    background:radial-gradient(circle, #fff 0 4.5px, rgba(255,255,255,0) 5.5px), var(--blue);
+  }
+  .items-table tr[data-q-name] td:first-child { position:relative; padding-left:48px; }
+  .items-table tr[data-q-name] td:first-child::before {
+    content:''; position:absolute; left:22px; top:50%; width:11px; height:11px; margin-top:-6px; border-radius:50%; box-sizing:border-box;
+    border:1px solid rgba(168,206,240,0.55); transition:background .25s, box-shadow .25s, border-color .25s;
+  }
+  .items-table tbody tr.q-on, .items-table tbody tr.q-on:hover { background:rgba(66,122,183,0.22); }
+  .items-table tr.q-on td:first-child::before { background:var(--sky); border-color:var(--sky); box-shadow:0 0 9px var(--sky); }
+  .items-table tr[data-q-name]:focus-visible { outline:2px solid var(--sky); outline-offset:-2px; }
+  .q-hint { display:flex; align-items:center; gap:10px; margin:0 0 16px; font-size:13.5px; line-height:1.45; color:var(--muted); }
+  .q-hint::before {
+    content:''; flex:none; width:18px; height:18px; border-radius:50%; box-sizing:border-box; border:1px solid rgba(168,206,240,0.5);
+    background:linear-gradient(var(--sky), var(--sky)) center / 8px 1.5px no-repeat, linear-gradient(var(--sky), var(--sky)) center / 1.5px 8px no-repeat;
+  }
+  .q-count { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 6px; border-radius:999px; background:#fff; color:var(--blue); font-family:var(--body); font-size:12px; font-weight:700; letter-spacing:0; }
+  .q-count[hidden] { display:none; }
+  .q-bump { animation:q-bump .5s var(--ease); }
+  @keyframes q-bump { 40% { transform:scale(1.07); } }
+  /* Come Visit is folded away until asked for, so its calendar is not taken for the event's dates */
+  .visit[hidden] { display:none; }
+  .visit-open { margin:0 0 18px; }
+  .visit-open[aria-expanded="true"] { background:rgba(66,122,183,0.3); border-color:var(--sky); }
+  .visit-how { margin:-6px 0 0; font-size:13.5px; line-height:1.45; color:var(--muted); }
+  @media (max-width:860px) { .q-part { grid-template-columns:1fr; } }
+  @media (max-width:699px) {
+    .q-grid { grid-template-columns:1fr; }
+    .q-other { flex:1 1 100%; width:100%; }
+    .items-table tr[data-q-name] td:first-child { padding-left:40px; }
+    .items-table tr[data-q-name] td:first-child::before { left:16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .q-bump { animation:none; } }
 </style>
 </head>
 <body>
@@ -1152,7 +1277,7 @@
     function start() {
       if (started || !app.classList.contains('active')) return;
       started = true;
-      calmEls = [].slice.call(document.querySelectorAll('.rate-grid, .safety-grid, .items-table, .steps, .terms'));
+      calmEls = [].slice.call(document.querySelectorAll('.rate-grid, .safety-grid, .items-table, .steps, .terms, .quote-box, .q-thanks, .visit'));
       set = which();
       size();
       goal = cur = still ? 0 : target();
@@ -1178,13 +1303,14 @@
       <h2 data-edit>Track Access · Daily Rates</h2>
       <p data-edit>1 April – 31 October</p>
     </div>
+    <!-- new:quote-hint --><p class="q-hint reveal">Click a rate, a package or an item to add it to your quote request.</p><!-- /new -->
     <div class="rate-grid reveal">
-      <div class="rate-card">
+      <div class="rate-card" data-q-name="Weekday rate" data-q="main:Race Track; days_preferred:Weekdays" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
         <div class="rc-label">Weekday</div>
         <div class="rc-price"><span class="currency">€</span><span data-edit>15,400</span><span class="unit">/ day</span></div>
         <!-- new:weekday-note --><div class="rc-note" data-edit>Packages available at 3+ days</div><!-- /new -->
       </div>
-      <div class="rate-card featured">
+      <div class="rate-card featured" data-q-name="Weekend rate" data-q="main:Race Track; days_preferred:Weekends" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
         <div class="rc-label">Saturday / Sunday</div>
         <div class="rc-price"><span class="currency">€</span><span data-edit>17,800</span><span class="unit">/ day</span></div>
         <!-- new:weekend-note --><div class="rc-note" data-edit>Weekend packages available</div><!-- /new -->
@@ -1202,7 +1328,7 @@
       <p data-edit>Mandatory for all track activity. Further measures required for 20+ vehicles or racing activity.</p>
     </div>
     <div class="safety-grid reveal">
-      <div class="safety-card">
+      <div class="safety-card" data-q-name="Cars Safety Package" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
         <!-- new:car --><span class="sc-ride" aria-hidden="true"><svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <line class="road" x1="0" y1="44" x2="132" y2="44" stroke-opacity=".5"/>
           <path class="air" d="M0 18 H26 M2 27 H18" stroke-opacity=".4"/>
@@ -1223,7 +1349,7 @@
           <li>Ambulance &amp; Medical Team</li>
         </ul>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-q-name="Motorcycles Safety Package" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
         <!-- new:bike --><span class="sc-ride" aria-hidden="true"><svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <line class="road" x1="0" y1="44" x2="132" y2="44" stroke-opacity=".5"/>
           <path class="air" d="M0 16 H28 M4 26 H20" stroke-opacity=".4"/>
@@ -1341,26 +1467,27 @@
       <h2 data-edit>Additional Items</h2>
       <p data-edit>All add-ons are per unit and per day unless stated otherwise.</p>
     </div>
+    <!-- new:quote-hint-items --><p class="q-hint reveal">Click an item to add it to your quote request.</p><!-- /new -->
     <div class="table-wrap reveal">
       <table class="items-table">
         <thead><tr><th>Item</th><th>Unit</th><th>Rate</th></tr></thead>
         <tbody>
-          <tr><td>Pit Box (additional)</td><td>per unit / day</td><td class="price">€<span data-edit>150</span></td></tr>
-          <tr><td>Crane Car<span class="row-note">Recommended</span></td><td>per unit / day</td><td class="price">€<span data-edit>592</span></td></tr>
-          <tr><td>Timekeeping<span class="row-note">Basic</span></td><td>per day</td><td class="price">€<span data-edit>895</span></td></tr>
-          <tr><td>Timekeeping<span class="row-note">Advanced</span></td><td>per day</td><td class="price">€<span data-edit>1,480</span></td></tr>
-          <tr><td>Ambulance</td><td>per unit / day</td><td class="price">€<span data-edit>690</span></td></tr>
-          <tr><td>Marshal<span class="row-note">Additional</span></td><td>per pax / day</td><td class="price">€<span data-edit>232</span></td></tr>
-          <tr><td>Office<span class="row-note">6 available</span></td><td>per unit / day</td><td class="price">€<span data-edit>160</span></td></tr>
-          <tr><td>Off-Road Track</td><td>per day</td><td class="price">€<span data-edit>2,310</span></td></tr>
-          <tr><td>Cleaning Staff</td><td>per pax / day</td><td class="price">€<span data-edit>212</span></td></tr>
-          <tr><td>Security Guard</td><td>per pax / day</td><td class="price">€<span data-edit>236</span></td></tr>
-          <tr><td>Hotel Rooms</td><td>—</td><td class="on-request" rowspan="6">Prices on request</td></tr>
-          <tr><td>Grandstand</td><td>—</td></tr>
-          <tr><td>VIP Lounge</td><td>—</td></tr>
-          <tr><td>Media Centre</td><td>—</td></tr>
-          <tr><td>Briefing Room</td><td>—</td></tr>
-          <tr><td>Podium</td><td>—</td></tr>
+          <tr data-q-name="Pit Box (additional)" tabindex="0" title="Add to your quote request"><td>Pit Box (additional)</td><td>per unit / day</td><td class="price">€<span data-edit>150</span></td></tr>
+          <tr data-q-name="Crane Car" tabindex="0" title="Add to your quote request"><td>Crane Car<span class="row-note">Recommended</span></td><td>per unit / day</td><td class="price">€<span data-edit>592</span></td></tr>
+          <tr data-q-name="Timekeeping (Basic)" data-q="secondary:Timekeeping" tabindex="0" title="Add to your quote request"><td>Timekeeping<span class="row-note">Basic</span></td><td>per day</td><td class="price">€<span data-edit>895</span></td></tr>
+          <tr data-q-name="Timekeeping (Advanced)" data-q="secondary:Timekeeping" tabindex="0" title="Add to your quote request"><td>Timekeeping<span class="row-note">Advanced</span></td><td>per day</td><td class="price">€<span data-edit>1,480</span></td></tr>
+          <tr data-q-name="Ambulance (additional)" tabindex="0" title="Add to your quote request"><td>Ambulance</td><td>per unit / day</td><td class="price">€<span data-edit>690</span></td></tr>
+          <tr data-q-name="Marshal (additional)" tabindex="0" title="Add to your quote request"><td>Marshal<span class="row-note">Additional</span></td><td>per pax / day</td><td class="price">€<span data-edit>232</span></td></tr>
+          <tr data-q-name="Office" data-q="secondary:Offices" tabindex="0" title="Add to your quote request"><td>Office<span class="row-note">6 available</span></td><td>per unit / day</td><td class="price">€<span data-edit>160</span></td></tr>
+          <tr data-q-name="Off-Road Track" data-q="main:Off-Road Track" tabindex="0" title="Add to your quote request"><td>Off-Road Track</td><td>per day</td><td class="price">€<span data-edit>2,310</span></td></tr>
+          <tr data-q-name="Cleaning Staff" data-q="secondary:Cleaning" tabindex="0" title="Add to your quote request"><td>Cleaning Staff</td><td>per pax / day</td><td class="price">€<span data-edit>212</span></td></tr>
+          <tr data-q-name="Security Guard" data-q="secondary:Security" tabindex="0" title="Add to your quote request"><td>Security Guard</td><td>per pax / day</td><td class="price">€<span data-edit>236</span></td></tr>
+          <tr data-q-name="Hotel Rooms" data-q="main:Hotel Rooms" tabindex="0" title="Add to your quote request"><td>Hotel Rooms</td><td>—</td><td class="on-request" rowspan="6">Prices on request</td></tr>
+          <tr data-q-name="Grandstand" data-q="main:Grandstand" tabindex="0" title="Add to your quote request"><td>Grandstand</td><td>—</td></tr>
+          <tr data-q-name="VIP Lounge" data-q="main:Catering / VIP Lounge" tabindex="0" title="Add to your quote request"><td>VIP Lounge</td><td>—</td></tr>
+          <tr data-q-name="Media Centre" tabindex="0" title="Add to your quote request"><td>Media Centre</td><td>—</td></tr>
+          <tr data-q-name="Briefing Room" data-q="main:Briefing Room" tabindex="0" title="Add to your quote request"><td>Briefing Room</td><td>—</td></tr>
+          <tr data-q-name="Podium" data-q="secondary:Podium" tabindex="0" title="Add to your quote request"><td>Podium</td><td>—</td></tr>
         </tbody>
       </table>
     </div>
@@ -1380,9 +1507,10 @@
           <h3>Check Availability</h3>
           <p>Submit a quote request with your desired dates and our team will get back to you shortly.</p>
         </div>
-        <a href="https://www.balatonparkcircuit.com/qrf" target="_blank" rel="noopener" class="btn-cta" onclick="trackEvent('quote_request')">
+        <a href="#quote" class="btn-cta" onclick="trackEvent('quote_request')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           Request Quote
+          <!-- new:quote-count --><span class="q-count" id="quoteCount" data-no-i18n hidden></span><!-- /new -->
         </a>
       </div>
     </div>
@@ -1534,7 +1662,7 @@
       </div>
       <div class="quick-item">
         <span class="quick-q">Ready to book?</span>
-        <a href="https://www.balatonparkcircuit.com/qrf" target="_blank" rel="noopener" onclick="trackEvent('quote_request')" class="btn small">Request Quote</a>
+        <a href="#quote" onclick="trackEvent('quote_request')" class="btn small">Request Quote</a>
       </div>
     </div>
 
@@ -1606,9 +1734,10 @@
     <!-- new:visit -->
     <div class="section-header reveal">
       <h2>Come Visit</h2>
-      <p>Mark every day that suits you. We will confirm one and show you around.</p>
+      <p>See the circuit before you book. We will show you around.</p>
     </div>
-    <div class="visit reveal" id="visit">
+    <button type="button" class="btn ghost small visit-open reveal" id="visitOpen" aria-expanded="false" aria-controls="visit">Book a visit</button>
+    <div class="visit" id="visit" hidden>
       <div>
         <div class="visit-head">
           <button type="button" class="visit-nav" id="visitPrev" aria-label="Previous month">&#8249;</button>
@@ -1619,11 +1748,134 @@
         <div class="visit-grid" id="visitGrid"></div>
       </div>
       <div class="visit-side">
-        <div class="visit-label">Your days</div>
+        <div class="visit-label">Your availability for a visit</div>
+        <p class="visit-how">Mark every day that suits you. We will confirm one.</p>
         <div class="visit-picked" id="visitPicked"></div>
         <button type="button" class="btn small visit-send" id="visitSend" disabled>Send</button>
         <p class="visit-msg" id="visitMsg" role="status"></p>
       </div>
+    </div>
+    <!-- /new -->
+
+    <!-- new:quote -->
+    <div class="section-header reveal" id="quote">
+      <h2>Request a Quote</h2>
+      <p>Tell us about your event and what you need. What you marked in the price list above is already ticked.</p>
+    </div>
+    <form class="quote-box reveal" id="quoteForm" novalidate>
+      <input class="q-trap" type="text" name="q_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="q-part">
+        <div class="q-part-head"><span class="q-no">01</span><h3>Who is asking</h3></div>
+        <div class="q-part-body"><div class="q-grid">
+          <label class="q-field"><span class="q-label"><span>Contact person</span><em>Required</em></span><input class="q-input" name="name" type="text" placeholder="Full name" autocomplete="name" required></label>
+          <label class="q-field"><span class="q-label"><span>Company</span><em>Required</em></span><input class="q-input" name="company" type="text" placeholder="Legal name" autocomplete="organization" required></label>
+          <label class="q-field"><span class="q-label"><span>Email</span><em>Required</em></span><input class="q-input" name="email" type="email" placeholder="name@example.com" autocomplete="email" required></label>
+          <label class="q-field"><span class="q-label"><span>Phone</span><em>Required</em></span><input class="q-input" name="phone" type="tel" placeholder="+36 30 123 4567" autocomplete="tel" required></label>
+          <label class="q-field span"><span class="q-label"><span>Registered address</span><em>Required</em></span><input class="q-input" name="address" type="text" placeholder="Full address" autocomplete="street-address" required></label>
+          <label class="q-field"><span class="q-label"><span>VAT ID</span></span><input class="q-input" name="vat" type="text" placeholder="HU12345678"></label>
+          <label class="q-field"><span class="q-label"><span>Website</span></span><input class="q-input" name="website_url" type="text" placeholder="Optional" inputmode="url"></label>
+        </div></div>
+      </div>
+      <div class="q-part">
+        <div class="q-part-head"><span class="q-no">02</span><h3>The event</h3></div>
+        <div class="q-part-body">
+          <fieldset class="q-set">
+            <legend class="q-label">Event type</legend>
+            <div class="q-ticks">
+            <label class="q-tick"><input type="radio" name="event_type" value="Race Event"><span>Race Event</span></label>
+            <label class="q-tick"><input type="radio" name="event_type" value="Corporate Event"><span>Corporate Event</span></label>
+            <label class="q-tick"><input type="radio" name="event_type" value="Track Day"><span>Track Day</span></label>
+            <label class="q-tick"><input type="radio" name="event_type" value="Other" data-other-pick><span>Other</span></label>
+            <input class="q-input q-other" name="event_type_other" type="text" placeholder="Which kind?" aria-label="Which kind?" data-other-text>
+            </div>
+          </fieldset>
+          <div class="q-grid">
+          <label class="q-field"><span class="q-label"><span>Event name</span></span><input class="q-input" name="event_name" type="text"></label>
+          <label class="q-field"><span class="q-label"><span>Estimated number of total attendees</span><em>Required</em></span><input class="q-input" name="attendees" type="text" placeholder="Including all guests and staff" required></label>
+          <label class="q-field"><span class="q-label"><span>Preferred date range(s)</span><em>Required</em></span><input class="q-input" name="dates" type="text" placeholder="Jan 1 - Feb 2; Jul 1 - Aug 2" required></label>
+          <div class="q-field">
+            <span class="q-label" id="quoteDaysLabel">Days on track</span>
+            <div class="q-step" role="group" aria-labelledby="quoteDaysLabel" data-step-box>
+              <button type="button" class="q-step-btn minus" data-step="-1" aria-label="One day fewer"></button>
+              <input name="track_days" type="text" inputmode="numeric" value="2" readonly aria-labelledby="quoteDaysLabel">
+              <button type="button" class="q-step-btn plus" data-step="1" aria-label="One day more"></button>
+            </div>
+          </div>
+          <div class="q-ticks q-line span">
+            <label class="q-tick"><input type="checkbox" name="dates_flexible" value="Yes"><span>Flexible</span></label>
+            <label class="q-tick"><input type="checkbox" name="days_preferred" value="Weekdays"><span>Weekdays preferred</span></label>
+            <label class="q-tick"><input type="checkbox" name="days_preferred" value="Weekends"><span>Weekends preferred (higher cost)</span></label>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="q-part">
+        <div class="q-part-head"><span class="q-no">03</span><h3>Main areas and services</h3></div>
+        <div class="q-part-body">
+          <div class="q-marked" id="quoteMarked" hidden>
+            <span class="q-label">Marked in the price list</span>
+            <div class="q-marked-list" id="quoteMarkedList"></div>
+          </div>
+          <fieldset class="q-set">
+            <legend class="q-label">Tick everything the event needs.</legend>
+            <div class="q-ticks">
+            <label class="q-tick"><input type="checkbox" name="main" value="Race Track"><span>Race Track</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Catering / VIP Lounge"><span>Catering / VIP Lounge</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Conference Hall"><span>Conference Hall</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Hotel Rooms"><span>Hotel Rooms</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Outdoor Expo Area"><span>Outdoor Expo Area</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Support Paddock"><span>Support Paddock</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Off-Road Track"><span>Off-Road Track</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Driving Activities"><span>Driving Activities</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Grandstand"><span>Grandstand</span></label>
+            <label class="q-tick"><input type="checkbox" name="main" value="Briefing Room"><span>Briefing Room</span></label>
+            <input class="q-input q-other" name="main_other" type="text" placeholder="Other" aria-label="Other">
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="q-part">
+        <div class="q-part-head"><span class="q-no">04</span><h3>Secondary areas and services</h3></div>
+        <div class="q-part-body">
+          <div class="q-ticks">
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Offices"><span>Offices</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Timekeeping"><span>Timekeeping</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Parking Areas"><span>Parking Areas</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Podium"><span>Podium</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="EV Charging"><span>EV Charging</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Fuel"><span>Fuel</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Security"><span>Security</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Cleaning"><span>Cleaning</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Car Wash"><span>Car Wash</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Tire Service"><span>Tire Service</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Radio Equipment"><span>Radio Equipment</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Racing Suits"><span>Racing Suits</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Sound System"><span>Sound System</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Helicopter / Helipad"><span>Helicopter / Helipad</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Helmets &amp; Balaclavas"><span>Helmets &amp; Balaclavas</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Pit Flooring"><span>Pit Flooring</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Event Organiser"><span>Event Organiser</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Hostesses"><span>Hostesses</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Driving Instructors"><span>Driving Instructors</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Helping Hands"><span>Helping Hands</span></label>
+            <label class="q-tick"><input type="checkbox" name="secondary" value="Presentation Equipment"><span>Presentation Equipment</span></label>
+          </div>
+          <label class="q-field q-notes" style="margin-top:22px"><span class="q-label">Furniture / other notes</span><textarea class="q-input" name="message" placeholder="Furniture, timings, anything else we should know"></textarea></label>
+          <p class="q-small">Sporting staff and other matters will be specified according to this information.</p>
+          <div class="q-actions">
+            <button class="btn q-send" type="submit" id="quoteSend">Send request</button>
+            <p class="q-msg" id="quoteMsg" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="q-thanks" id="quoteThanks" hidden tabindex="-1">
+      <div class="q-thanks-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M20 33.5 28.5 42 45 24.5"/></svg></div>
+      <p class="q-thanks-eyebrow">Request received</p>
+      <h3>Thank you, we'll be in touch soon!</h3>
+      <p class="q-thanks-line"><span>Your request is with our team. We will reply to</span> <strong id="quoteThanksTo" data-no-i18n></strong></p>
+      <button class="btn ghost" type="button" id="quoteAgain">Send another request</button>
+      <p class="q-thanks-preview" id="quoteThanksNote" hidden>Preview: nothing was sent.</p>
     </div>
     <!-- /new -->
 
@@ -1947,7 +2199,7 @@
     <button class="modal-close" type="button" id="privateClose" aria-label="Close">&times;</button>
     <h3 id="privateTitle">Private Events</h3>
     <p>Your event, small or large, built around you. Tell us what you have in mind and we will shape the circuit, the paddock and the hotel around it.</p>
-    <a class="tile-btn" href="https://www.balatonparkcircuit.com/qrf" target="_blank" rel="noopener">Request Quote <span>&rarr;</span></a>
+    <a class="tile-btn" href="#quote">Request Quote <span>&rarr;</span></a>
   </div>
 </div>
 <script>
@@ -1981,7 +2233,7 @@
       <li>Dining and hospitality around the day, served in your pit boxes too</li>
       <li>And more. Tell us what you have in mind.</li>
     </ul>
-    <a class="tile-btn" href="https://www.balatonparkcircuit.com/qrf" target="_blank" rel="noopener">Request Quote <span>&rarr;</span></a>
+    <a class="tile-btn" href="#quote">Request Quote <span>&rarr;</span></a>
   </div>
 </div>
 <script>
@@ -2029,6 +2281,16 @@
   // Come Visit: mark as many days as you like, from tomorrow on, and send them.
   var grid = document.getElementById('visitGrid');
   if (!grid) return;
+  // folded away until "Book a visit" is pressed, so the calendar is not taken for the dates of the event itself;
+  // it always starts closed, whatever was showing when the page was saved
+  var panel = document.getElementById('visit'), openBtn = document.getElementById('visitOpen');
+  if (panel && openBtn) {
+    panel.hidden = true; openBtn.setAttribute('aria-expanded', 'false');
+    openBtn.addEventListener('click', function () {
+      var show = panel.hidden;
+      panel.hidden = !show; openBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  }
   var monthEl = document.getElementById('visitMonth'), prev = document.getElementById('visitPrev'), next = document.getElementById('visitNext');
   var pickedEl = document.getElementById('visitPicked'), send = document.getElementById('visitSend'), msg = document.getElementById('visitMsg');
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -2083,6 +2345,207 @@
     draw(); list();
   });
   draw(); list();
+})();
+</script><!-- /new -->
+<!-- new:quote-script --><script>
+/* The quote request at the foot of the Hub: the main website's form (balatonpark.com/qrf), sent to the same place,
+   where it is noted that it was filled in here. Rates, packages and items in the price list can be marked: a marked
+   one is ticked in the form where the form has a box for it, and listed in it either way.
+   It sends the form once, when Send is pressed, and one line to the page's own click recorder. It stores nothing. */
+(function () {
+  var FORMS = 'https://hbosxvmprhzrheilwwfv.supabase.co/functions/v1/site-forms';
+  var form = document.getElementById('quoteForm');
+  if (!form) return;
+  var opened = Date.now();
+  var send = document.getElementById('quoteSend'), msg = document.getElementById('quoteMsg');
+  var markedBox = document.getElementById('quoteMarked'), markedList = document.getElementById('quoteMarkedList');
+  var count = document.getElementById('quoteCount');
+  var items = [].slice.call(document.querySelectorAll('[data-q-name]'));
+  function editing() { return document.body.classList.contains('editing'); }
+  function say(text, state) { msg.textContent = text; if (state) msg.setAttribute('data-state', state); else msg.removeAttribute('data-state'); }
+
+  // ---- what is marked in the price list
+  function boxesOf(el) {
+    return (el.getAttribute('data-q') || '').split(';').map(function (part) {
+      var at = part.indexOf(':');
+      return at < 0 ? null : form.querySelector('input[name="' + part.slice(0, at).trim() + '"][value="' + part.slice(at + 1).trim() + '"]');
+    }).filter(Boolean);
+  }
+  function isOn(el) { return el.classList.contains('q-on'); }
+  function marked() { return items.filter(isOn); }
+  function show() {
+    var on = marked();
+    markedList.innerHTML = on.map(function (el) {
+      var name = el.getAttribute('data-q-name');
+      return '<button type="button" class="visit-chip" data-unmark="' + name + '" title="Remove">' + name + ' <i>&times;</i></button>';
+    }).join('');
+    markedBox.hidden = !on.length;
+    if (count) { count.textContent = on.length; count.hidden = !on.length; }
+  }
+  function mark(el, on) {
+    if (on) reopen();
+    el.classList.toggle('q-on', on);
+    if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    boxesOf(el).forEach(function (box) {
+      if (on) box.checked = true;
+      else if (!marked().some(function (other) { return boxesOf(other).indexOf(box) !== -1; })) box.checked = false;
+    });
+    show();
+  }
+  function fromClick(e) {
+    if (editing() || !e.target.closest) return null;
+    var el = e.target.closest('[data-q-name]');
+    if (!el || e.target.closest('a, button, input, textarea, .on-request')) return null;
+    return el;
+  }
+  document.addEventListener('click', function (e) {
+    var el = fromClick(e);
+    if (!el) return;
+    mark(el, !isOn(el));
+    var bar = count && count.parentNode;
+    if (bar && isOn(el)) { bar.classList.remove('q-bump'); void bar.offsetWidth; bar.classList.add('q-bump'); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key !== 'Enter' && e.key !== ' ') || editing()) return;
+    var el = e.target;
+    if (!el || !el.hasAttribute || !el.hasAttribute('data-q-name')) return;
+    e.preventDefault();
+    mark(el, !isOn(el));
+  });
+  markedList.addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('[data-unmark]') : null;
+    if (!chip) return;
+    var name = chip.getAttribute('data-unmark');
+    items.forEach(function (el) { if (el.getAttribute('data-q-name') === name) mark(el, false); });
+  });
+  // a box unticked in the form takes its mark off the price list too
+  form.addEventListener('change', function (e) {
+    var box = e.target;
+    if (!box || box.type !== 'checkbox' || box.checked) return;
+    marked().forEach(function (el) { if (boxesOf(el)[0] === box) mark(el, false); });
+  });
+  // always starts with nothing marked, whatever was showing when the page was saved
+  items.forEach(function (el) { el.classList.remove('q-on'); if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', 'false'); });
+  show();
+
+  // ---- once a request has gone the form folds away and the thank-you stands in its place
+  var thanks = document.getElementById('quoteThanks');
+  function calmNow() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function reopen() {
+    if (!thanks || thanks.hidden) return;
+    thanks.hidden = true;
+    form.hidden = false;
+    form.classList.remove('q-closing');
+    form.style.height = form.style.opacity = '';
+    say('');
+  }
+  function thanked(email, preview) {
+    document.getElementById('quoteThanksTo').textContent = email || '';
+    document.getElementById('quoteThanksNote').hidden = !preview;
+    function folded() { form.hidden = true; form.classList.remove('q-closing'); form.style.height = form.style.opacity = ''; }
+    thanks.hidden = false;
+    if (calmNow()) folded();
+    else {
+      form.style.height = form.offsetHeight + 'px';
+      form.classList.add('q-closing');
+      void form.offsetHeight;
+      form.style.height = '0px';
+      form.style.opacity = '0';
+      setTimeout(folded, 700);
+    }
+    thanks.scrollIntoView({ behavior: calmNow() ? 'auto' : 'smooth', block: 'center' });
+    thanks.focus({ preventScroll: true });
+  }
+  function cleared() {
+    form.reset(); setDays(2);
+    items.forEach(function (el) { el.classList.remove('q-on'); if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', 'false'); });
+    show();
+  }
+  document.getElementById('quoteAgain').addEventListener('click', function () {
+    reopen();
+    document.getElementById('quote').scrollIntoView({ behavior: calmNow() ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // ---- the fixed bar leads to the form: once the form is on screen, and below it, the bar is put away
+  var fixedBar = document.getElementById('ctaBar'), quoteTop = document.getElementById('quote');
+  function barAway() {
+    if (!fixedBar || !quoteTop) return;
+    fixedBar.classList.toggle('q-away', quoteTop.getBoundingClientRect().top < innerHeight * 0.72);
+  }
+  addEventListener('scroll', barAway, { passive: true });
+  addEventListener('resize', barAway);
+  barAway();
+
+  // ---- every "Request Quote" opens the form here, in the page
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href="#quote"]') : null;
+    if (!link) return;
+    e.preventDefault();
+    [].forEach.call(document.querySelectorAll('.modal.open'), function (m) { m.classList.remove('open'); });
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('quote').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // ---- days on track: one number, changed with minus and plus, from 1 to 30
+  var days = form.querySelector('input[name="track_days"]');
+  var steps = [].slice.call(form.querySelectorAll('[data-step]'));
+  function setDays(n) {
+    var v = Math.min(30, Math.max(1, n || 2));
+    days.value = v;
+    steps.forEach(function (b) { var next = v + Number(b.getAttribute('data-step')); b.disabled = next < 1 || next > 30; });
+  }
+  steps.forEach(function (b) { b.addEventListener('click', function () { setDays(Number(days.value) + Number(b.getAttribute('data-step'))); }); });
+  setDays(2);
+
+  // ---- event type "Other": writing which kind picks it
+  var otherPick = form.querySelector('[data-other-pick]'), otherText = form.querySelector('[data-other-text]');
+  otherText.addEventListener('input', function () { if (otherText.value.trim()) otherPick.checked = true; });
+  otherPick.addEventListener('change', function () { otherText.focus(); });
+
+  // ---- send
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var required = [].slice.call(form.querySelectorAll('[required]'));
+    var missing = required.filter(function (f) {
+      var v = f.value.trim();
+      return f.type === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v;
+    });
+    required.forEach(function (f) { if (missing.indexOf(f) !== -1) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); });
+    if (missing.length) {
+      say('Please fill in the required fields: contact person, company, email, phone, address, attendees and dates.', 'error');
+      missing[0].focus();
+      return;
+    }
+    var fields = {};
+    [].forEach.call(form.querySelectorAll('[name]'), function (f) {
+      if (f.name === 'q_hp') return;
+      if ((f.type === 'radio' || f.type === 'checkbox') && !f.checked) return;
+      var v = f.value.trim();
+      if (v) fields[f.name] = fields[f.name] ? fields[f.name] + ', ' + v : v;   // a list of ticked boxes is one line
+    });
+    var names = marked().map(function (el) { return el.getAttribute('data-q-name'); });
+    if (names.length) fields.hub_marked = names.join(', ');
+    var label = document.getElementById('clientLabel');
+    if (label && label.textContent.trim()) fields.hub_client = label.textContent.trim();
+    if (!(typeof currentCode === 'string' && currentCode)) { say(''); cleared(); thanked(fields.email, true); return; }
+    send.disabled = true;
+    say('Sending…');
+    var body = { form: 'quote', lang: window.BPC_LANG && window.BPC_LANG.lang === 'hu' ? 'hu' : 'en', page: 'client-hub',
+                 fields: fields, hp: form.elements.q_hp.value, ms: Date.now() - opened };
+    fetch(FORMS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || 'failed'); }); })
+      .then(function () {
+        trackEvent('quote_sent');
+        say('');
+        cleared();
+        thanked(fields.email, false);
+      })
+      .catch(function (err) {
+        say(err && err.message === 'rate_limited' ? 'Too many requests in a short time. Please try again in a few minutes.'
+          : 'That did not go through. Please try again, or email us.', 'error');
+      })
+      .then(function () { send.disabled = false; });
+  });
 })();
 </script><!-- /new -->
 <!-- new:files-window -->
@@ -2259,5 +2722,5 @@
   });
 })();
 </script><!-- /new -->
-<!-- new:lang-scripts --><script src="hu.js?v=20261206d"></script>
+<!-- new:lang-scripts --><script src="hu.js?v=20261213"></script>
 <script src="lang.js?v=20261204"></script><!-- /new -->
