@@ -1375,7 +1375,7 @@
       <p data-edit>Mandatory for all track activity. Further measures required for 20+ vehicles or racing activity.</p>
     </div>
     <div class="safety-grid reveal">
-      <div class="safety-card" data-q-name="Cars Safety Package" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
+      <div class="safety-card" data-q-name="Cars Safety Package" data-q-one="safety" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
         <!-- new:car --><span class="sc-ride" aria-hidden="true"><svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <line class="road" x1="0" y1="44" x2="132" y2="44" stroke-opacity=".5"/>
           <path class="air" d="M0 18 H26 M2 27 H18" stroke-opacity=".4"/>
@@ -1396,7 +1396,7 @@
           <li>Ambulance &amp; Medical Team</li>
         </ul>
       </div>
-      <div class="safety-card" data-q-name="Motorcycles Safety Package" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
+      <div class="safety-card" data-q-name="Motorcycles Safety Package" data-q-one="safety" tabindex="0" role="button" aria-pressed="false" title="Add to your quote request">
         <!-- new:bike --><span class="sc-ride" aria-hidden="true"><svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <line class="road" x1="0" y1="44" x2="132" y2="44" stroke-opacity=".5"/>
           <path class="air" d="M0 16 H28 M4 26 H20" stroke-opacity=".4"/>
@@ -2396,6 +2396,11 @@
   }
   function mark(el, on) {
     if (on) reopen();
+    // one of a kind: the safety package is for cars or for motorcycles, so marking one takes the other off
+    var one = on && el.getAttribute('data-q-one');
+    if (one) items.forEach(function (other) {
+      if (other !== el && isOn(other) && other.getAttribute('data-q-one') === one) mark(other, false);
+    });
     el.classList.toggle('q-on', on);
     if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', on ? 'true' : 'false');
     boxesOf(el).forEach(function (box) {
