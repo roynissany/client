@@ -2539,6 +2539,8 @@
     if (names.length) fields.hub_marked = names.join(', ');
     var label = document.getElementById('clientLabel');
     if (label && label.textContent.trim()) fields.hub_client = label.textContent.trim();
+    // who issued this code: the website's reply then names that admin as the contact, not the default one (16 Dec 2026)
+    try { var sess = JSON.parse(localStorage.getItem('bpc_session') || 'null'); if (sess && sess.role && sess.role.by) fields.hub_by = String(sess.role.by); } catch (e) {}
     if (!(typeof currentCode === 'string' && currentCode)) { say(''); cleared(); thanked(fields.email, true); return; }
     send.disabled = true;
     say('Sending…');
